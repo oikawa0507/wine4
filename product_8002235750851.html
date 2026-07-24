@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>アマローネ・デッラ・ヴァルポリチェッラ</title>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4BG088D9RP"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-4BG088D9RP');
+</script>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #f0ede8; min-height: 100vh; display: flex; align-items: flex-start; justify-content: center; padding: 24px 16px; font-family: -apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Yu Gothic UI', sans-serif; }
+.phone-frame { width: 100%; max-width: 390px; background: #fff; border-radius: 24px; overflow: hidden; box-shadow: 0 8px 40px rgba(0,0,0,0.15); }
+.hero { position: relative; width: 100%; height: 210px; background: linear-gradient(160deg, #2e1a1a 0%, #4e2020 55%, #1a0a0a 100%); overflow: hidden; }
+.hero-pattern { position: absolute; inset: 0; opacity: 0.06; background-image: repeating-linear-gradient(45deg, #fff 0, #fff 1px, transparent 0, transparent 50%); background-size: 14px 14px; }
+.hero-glow { position: absolute; bottom: -40px; right: 60px; width: 140px; height: 140px; background: radial-gradient(circle, rgba(220,60,60,0.25) 0%, transparent 70%); }
+.type-badge { position: absolute; top: 16px; right: 16px; background: rgba(255,255,255,0.15); border: 0.5px solid rgba(255,255,255,0.3); border-radius: 20px; padding: 4px 10px; color: #fff; font-size: 10px; font-weight: 500; }
+.producer-badge { position: absolute; top: 16px; left: 16px; background: rgba(255,255,255,0.12); border: 0.5px solid rgba(255,255,255,0.22); border-radius: 8px; padding: 5px 10px; max-width: 180px; }
+.producer-label { color: rgba(255,255,255,0.5); font-size: 10px; }
+.producer-value { color: #fff; font-size: 11px; font-weight: 600; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hero-labels { position: absolute; bottom: 16px; left: 16px; right: 16px; }
+.hero-name { color: #fff; font-size: 14px; font-weight: 600; line-height: 1.35; }
+.hero-name-sub { color: rgba(255,255,255,0.5); font-size: 10px; margin-top: 3px; }
+.wine-icon { position: absolute; right: 16px; bottom: 8px; font-size: 64px; opacity: 0.15; }
+.lang-bar { display: flex; border-bottom: 1px solid #f0ede8; background: #fff; padding: 0 4px; }
+.lang-btn { flex: 1; padding: 11px 4px; font-size: 11px; font-weight: 500; border: none; background: transparent; cursor: pointer; color: #999; border-bottom: 2px solid transparent; transition: color 0.15s, border-color 0.15s; font-family: inherit; white-space: nowrap; }
+.lang-btn.active { color: #1a1a2e; border-bottom-color: #1a1a2e; }
+.content { padding: 18px 16px 28px; background: #fff; }
+.translate-status { display: none; align-items: center; gap: 8px; padding: 10px 12px; background: #f0f7ff; border-radius: 10px; margin-bottom: 14px; }
+.translate-status.show { display: flex; }
+.t-spinner { width: 15px; height: 15px; border: 2px solid #c8dff8; border-top-color: #2563eb; border-radius: 50%; animation: spin 0.7s linear infinite; flex-shrink: 0; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.t-text { font-size: 13px; color: #2563eb; }
+.price-card { background: #1a1a2e; border-radius: 16px; padding: 15px 16px 14px; margin-bottom: 14px; }
+.price-top-row { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
+.price-label { font-size: 11px; color: rgba(255,255,255,0.45); margin-bottom: 5px; }
+.price-main { display: flex; align-items: baseline; gap: 8px; }
+.price-value { font-size: 30px; font-weight: 600; color: #fff; line-height: 1; letter-spacing: -0.5px; }
+.price-value-tax { font-size: 16px; font-weight: 500; color: rgba(255,255,255,0.6); }
+.price-tax-label { font-size: 10px; color: rgba(255,255,255,0.35); }
+.price-note { font-size: 10px; color: rgba(255,255,255,0.3); margin-top: 5px; }
+.rate-status { display: flex; align-items: center; gap: 5px; background: rgba(255,255,255,0.08); border-radius: 8px; padding: 4px 9px; font-size: 10px; color: rgba(255,255,255,0.42); white-space: nowrap; }
+.rate-dot { width: 6px; height: 6px; border-radius: 50%; background: #4ade80; flex-shrink: 0; }
+.rate-dot.fetching { background: #facc15; animation: blink 1s infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.25} }
+.currency-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+.currency-chip { background: rgba(255,255,255,0.07); border-radius: 10px; padding: 9px 6px; text-align: center; }
+.c-flag { font-size: 17px; line-height: 1; margin-bottom: 4px; }
+.c-code { font-size: 10px; color: rgba(255,255,255,0.4); margin-bottom: 3px; }
+.c-amount { font-size: 12px; font-weight: 600; color: #fff; }
+.c-amount.pending { color: rgba(255,255,255,0.25); }
+.info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 16px; }
+.info-card { background: #f8f7f5; border-radius: 10px; padding: 10px 12px; }
+.info-label { font-size: 11px; color: #aaa; margin-bottom: 3px; }
+.info-value { font-size: 12px; font-weight: 500; color: #1a1a2e; }
+.desc-section { border-top: 1px solid #f0ede8; padding-top: 15px; }
+.desc-label { font-size: 10px; color: #bbb; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px; }
+.desc-text { font-size: 14px; color: #333; line-height: 1.8; }
+</style>
+</head>
+<body>
+<div class="phone-frame">
+  <div class="hero">
+    <div class="hero-pattern"></div>
+    <div class="hero-glow"></div>
+    <div class="type-badge" id="hero-type">赤・フルボディ</div>
+    <div class="producer-badge">
+      <div class="producer-label" id="lbl-producer">生産者名</div>
+      <div class="producer-value" id="val-producer">ゾーニン</div>
+    </div>
+    <div class="hero-labels">
+      <div class="hero-name" id="hero-name">アマローネ・デッラ・ヴァルポリチェッラ</div>
+      <div class="hero-name-sub" id="hero-name-sub"></div>
+    </div>
+    <div class="wine-icon">🍷</div>
+  </div>
+  <div class="lang-bar">
+    <button class="lang-btn active" onclick="setLang('ja',event)">日本語</button>
+    <button class="lang-btn" onclick="setLang('en',event)">English</button>
+    <button class="lang-btn" onclick="setLang('zh',event)">中文</button>
+    <button class="lang-btn" onclick="setLang('ko',event)">한국어</button>
+    <button class="lang-btn" onclick="setLang('th',event)">ภาษาไทย</button>
+  </div>
+  <div class="content">
+    <div class="translate-status" id="translate-status">
+      <div class="t-spinner"></div>
+      <span class="t-text" id="translate-text">翻訳中...</span>
+    </div>
+    <div class="price-card">
+      <div class="price-top-row">
+        <div>
+          <div class="price-label" id="label-price">販売価格</div>
+          <div class="price-main">
+            <div class="price-value">¥5,890</div>
+            <div><div class="price-tax-label" id="label-tax-ex">税抜</div></div>
+          </div>
+          <div style="margin-top:6px;">
+            <span class="price-value-tax">¥6,479</span>
+            <span class="price-tax-label" id="label-tax-in" style="margin-left:4px;">税込（10%）</span>
+          </div>
+          <div class="price-note" id="val-price-note">※表示価格は変更になる場合があります</div>
+        </div>
+        <div class="rate-status">
+          <div class="rate-dot fetching" id="rate-dot"></div>
+          <span id="rate-time">取得中...</span>
+        </div>
+      </div>
+      <div class="currency-grid">
+        <div class="currency-chip"><div class="c-flag">🇺🇸</div><div class="c-code">USD</div><div class="c-amount pending" id="amt-usd">—</div></div>
+        <div class="currency-chip"><div class="c-flag">🇰🇷</div><div class="c-code">KRW</div><div class="c-amount pending" id="amt-krw">—</div></div>
+        <div class="currency-chip"><div class="c-flag">🇨🇳</div><div class="c-code">CNY</div><div class="c-amount pending" id="amt-cny">—</div></div>
+        <div class="currency-chip"><div class="c-flag">🇪🇺</div><div class="c-code">EUR</div><div class="c-amount pending" id="amt-eur">—</div></div>
+        <div class="currency-chip"><div class="c-flag">🇬🇧</div><div class="c-code">GBP</div><div class="c-amount pending" id="amt-gbp">—</div></div>
+        <div class="currency-chip"><div class="c-flag">🇹🇭</div><div class="c-code">THB</div><div class="c-amount pending" id="amt-thb">—</div></div>
+      </div>
+    </div>
+    <div id="product-info">
+      <div class="info-grid">
+        <div class="info-card" style="grid-column:span 2"><div class="info-label" id="lbl-region">生産地</div><div class="info-value" id="val-region">イタリア ヴェネト</div></div>
+        <div class="info-card"><div class="info-label" id="lbl-type">タイプ</div><div class="info-value" id="val-type">赤・フルボディ</div></div>
+        <div class="info-card"><div class="info-label" id="lbl-grape">品種</div><div class="info-value" id="val-grape">コルヴィーナ、ロンディネッラ、モリナーラ</div></div>
+        <div class="info-card" style="grid-column:span 2"><div class="info-label">JAN</div><div class="info-value" style="font-size:11px">8002235750851</div></div>
+      </div>
+      <div class="desc-section">
+        <div class="desc-label" id="label-desc">テイスティングノート</div>
+        <div class="desc-text" id="val-desc">スパイスでコンフィにしたワイルドベリーなどの濃縮した果実の香り。果実味がしっかりと感じられるフルボディだが、タンニンや酸味にまとまりがあり全体のバランスが整っている。なめし革や紅茶など熟成のニュアンスも出てきている。</div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+const JPY_TAX = 6479;
+const BRAND_JA = "アマローネ・デッラ・ヴァルポリチェッラ";
+const COMMENT_JA = "スパイスでコンフィにしたワイルドベリーなどの濃縮した果実の香り。果実味がしっかりと感じられるフルボディだが、タンニンや酸味にまとまりがあり全体のバランスが整っている。なめし革や紅茶など熟成のニュアンスも出てきている。";
+const PRODUCER_JA = "ゾーニン";
+const REGION_JA = "イタリア ヴェネト";
+const WTYPE_JA = "赤・フルボディ";
+const GRAPE_JA = "コルヴィーナ、ロンディネッラ、モリナーラ";
+const JAN_CODE = "8002235750851";
+const UI = {"ja": {"loading": "翻訳中...", "labelRegion": "生産地", "labelProducer": "生産者名", "labelType": "タイプ", "labelGrape": "品種", "labelPrice": "販売価格", "labelTaxEx": "税抜", "labelTaxIn": "税込（10%）", "valPriceNote": "※表示価格は変更になる場合があります", "labelDesc": "テイスティングノート"}, "en": {"loading": "Translating...", "labelRegion": "Region", "labelProducer": "Producer", "labelType": "Type", "labelGrape": "Grape", "labelPrice": "Price", "labelTaxEx": "excl. tax", "labelTaxIn": "incl. tax (10%)", "valPriceNote": "*Prices subject to change", "labelDesc": "Tasting Notes"}, "zh": {"loading": "翻译中...", "labelRegion": "产区", "labelProducer": "生产者", "labelType": "类型", "labelGrape": "葡萄品种", "labelPrice": "销售价格", "labelTaxEx": "不含税", "labelTaxIn": "含税（10%）", "valPriceNote": "※价格如有变更，恕不另行通知", "labelDesc": "品鉴笔记"}, "ko": {"loading": "번역 중...", "labelRegion": "생산지", "labelProducer": "생산자", "labelType": "타입", "labelGrape": "품종", "labelPrice": "판매가격", "labelTaxEx": "세금 제외", "labelTaxIn": "세금 포함 (10%)", "valPriceNote": "※가격은 변경될 수 있습니다", "labelDesc": "테이스팅 노트"}, "th": {"loading": "กำลังแปล...", "labelRegion": "แหล่งผลิต", "labelProducer": "ผู้ผลิต", "labelType": "ประเภท", "labelGrape": "พันธุ์องุ่น", "labelPrice": "ราคาขาย", "labelTaxEx": "ยังไม่รวมภาษี", "labelTaxIn": "รวมภาษี (10%)", "valPriceNote": "※ราคาอาจมีการเปลี่ยนแปลง", "labelDesc": "บันทึกการชิม"}};
+const caches = {};
+
+function sendGA(e,p){ if(typeof gtag!=='undefined') gtag('event',e,p); }
+window.addEventListener('load',()=>sendGA('view_item',{item_id:JAN_CODE,item_name:BRAND_JA,item_category:WTYPE_JA,price:JPY_TAX}));
+
+async function tr(text,lang,key){
+  if(!caches[key]) caches[key]={};
+  if(caches[key][lang]) return caches[key][lang];
+  const lm={"en":"en","zh":"zh-CN","ko":"ko","th":"th"};
+  try{
+    const d=await(await fetch(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=ja&tl=${lm[lang]}&dt=t&q=${encodeURIComponent(text)}`)).json();
+    const t=d[0].map(i=>i[0]).join(""); caches[key][lang]=t; return t;
+  }catch(e){return text;}
+}
+
+async function setLang(lang,e){
+  document.querySelectorAll(".lang-btn").forEach(b=>b.classList.remove("active"));
+  e.target.classList.add("active");
+  const ui=UI[lang];
+  sendGA('select_language',{language:lang,item_id:JAN_CODE,item_name:BRAND_JA});
+  document.getElementById("label-price").textContent=ui.labelPrice;
+  document.getElementById("label-tax-ex").textContent=ui.labelTaxEx;
+  document.getElementById("label-tax-in").textContent=ui.labelTaxIn;
+  document.getElementById("val-price-note").textContent=ui.valPriceNote;
+  document.getElementById("label-desc").textContent=ui.labelDesc;
+
+  if(lang==="ja"){
+    document.getElementById("hero-name").textContent=BRAND_JA;
+    document.getElementById("hero-name-sub").textContent="";
+    document.getElementById("hero-type").textContent=WTYPE_JA;
+    document.getElementById("lbl-producer").textContent="生産者名";
+    document.getElementById("val-producer").textContent=PRODUCER_JA;
+    document.getElementById("lbl-region").textContent="生産地";
+    document.getElementById("val-region").textContent=REGION_JA;
+    document.getElementById("lbl-type").textContent="タイプ";
+    document.getElementById("val-type").textContent=WTYPE_JA;
+    document.getElementById("lbl-grape").textContent="品種";
+    document.getElementById("val-grape").textContent=GRAPE_JA;
+    document.getElementById("val-desc").textContent=COMMENT_JA;
+    return;
+  }
+
+  const status=document.getElementById("translate-status");
+  document.getElementById("translate-text").textContent=ui.loading;
+  status.classList.add("show");
+  document.getElementById("hero-name").style.opacity="0.4";
+  document.getElementById("val-desc").style.opacity="0.3";
+
+  const [tName,tDesc,tProducer,tRegion,tType,tGrape]=await Promise.all([
+    tr(BRAND_JA,lang,"name"),
+    tr(COMMENT_JA,lang,"desc"),
+    tr(PRODUCER_JA,lang,"producer"),
+    tr(REGION_JA,lang,"region"),
+    tr(WTYPE_JA,lang,"wtype"),
+    tr(GRAPE_JA,lang,"grape"),
+  ]);
+
+  document.getElementById("hero-name").textContent=tName;
+  document.getElementById("hero-name").style.opacity="1";
+  document.getElementById("hero-name-sub").textContent=BRAND_JA;
+  document.getElementById("hero-type").textContent=tType;
+  document.getElementById("lbl-producer").textContent=ui.labelProducer;
+  document.getElementById("val-producer").textContent=tProducer;
+  document.getElementById("lbl-region").textContent=ui.labelRegion;
+  document.getElementById("val-region").textContent=tRegion;
+  document.getElementById("lbl-type").textContent=ui.labelType;
+  document.getElementById("val-type").textContent=tType;
+  document.getElementById("lbl-grape").textContent=ui.labelGrape;
+  document.getElementById("val-grape").textContent=tGrape;
+  document.getElementById("val-desc").textContent=tDesc;
+  document.getElementById("val-desc").style.opacity="1";
+  status.classList.remove("show");
+}
+
+async function fetchRates(){
+  const dot=document.getElementById("rate-dot"),rt=document.getElementById("rate-time");
+  try{
+    const r=(await(await fetch("https://open.er-api.com/v6/latest/JPY")).json()).rates;
+    [["usd",r.USD,"$",2],["krw",r.KRW,"₩",0],["cny",r.CNY,"¥",2],["eur",r.EUR,"€",2],["gbp",r.GBP,"£",2],["thb",r.THB,"฿",2]].forEach(([id,rate,sym,dec])=>{
+      const val=JPY_TAX*rate,fmt=dec===0?sym+Math.round(val).toLocaleString():sym+val.toFixed(dec);
+      const el=document.getElementById("amt-"+id);if(el){el.textContent=fmt;el.classList.remove("pending");}
+    });
+    const n=new Date();dot.className="rate-dot";
+    rt.textContent="更新 "+n.getHours().toString().padStart(2,"0")+":"+n.getMinutes().toString().padStart(2,"0");
+  }catch(e){dot.className="rate-dot";dot.style.background="#f87171";rt.textContent="参考レート";}
+}
+fetchRates();
+</script>
+</body>
+</html>
